@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Senha • Rosa & Roxo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #2b0a3d 0%, #5c1a6e 40%, #c44569 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #fff;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 28px;
+      padding: 40px 35px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #ff9a9e, #fad0c4, #fbc2eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.9rem;
+      opacity: 0.75;
+      margin-bottom: 30px;
+    }
+
+    .password-box {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 25px;
+      border: 1px solid rgba(255, 182, 193, 0.3);
+    }
+
+    #senhaGerada {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      outline: none;
+      font-family: 'Poppins', monospace;
+    }
+
+    .btn-icon {
+      background: linear-gradient(135deg, #ff6b9d, #c44569);
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+      color: white;
+      font-size: 1.1rem;
+    }
+
+    .btn-icon:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(255, 107, 157, 0.4);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .option-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .option-row label {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* Slider */
+    .slider-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      -webkit-appearance: none;
+      height: 8px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(255, 154, 158, 0.5);
+    }
+
+    #tamanhoValor {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 600;
+      min-width: 48px;
+      text-align: center;
+    }
+
+    /* Checkboxes customizados */
+    .checkbox-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-item input {
+      display: none;
+    }
+
+    .checkmark {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid rgba(255, 182, 193, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      background: transparent;
+    }
+
+    .checkbox-item input:checked + .checkmark {
+      background: linear-gradient(135deg, #ff6b9d, #c44569);
+      border-color: transparent;
+    }
+
+    .checkmark::after {
+      content: "✓";
+      color: white;
+      font-size: 13px;
+      font-weight: bold;
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.2s ease;
+    }
+
+    .checkbox-item input:checked + .checkmark::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Botão gerar */
+    .btn-gerar {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #8b2f6b 100%);
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 25px rgba(196, 69, 105, 0.4);
+      margin-bottom: 25px;
+    }
+
+    .btn-gerar:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(196, 69, 105, 0.55);
+    }
+
+    .btn-gerar:active {
+      transform: translateY(0);
+    }
+
+    /* Força e informações */
+    .info-box {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 16px;
+      padding: 18px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .forca {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .forca-label {
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    #forcaTexto {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .barra-forca {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    #barraPreenchimento {
+      height: 100%;
+      width: 0%;
+      border-radius: 10px;
+      transition: all 0.4s ease;
+    }
+
+    #valorEntropia {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      opacity: 0.9;
+      text-align: center;
+    }
+
+    /* Toast de copiado */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: linear-gradient(135deg, #ff6b9d, #c44569);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      transition: all 0.4s ease;
+      opacity: 0;
+      z-index: 100;
+    }
+
+    .toast.mostrar {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 30px 22px;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+      .checkbox-group {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Gerador de Senha</h1>
+    <p class="subtitle">Crie senhas fortes e seguras em segundos</p>
+
+    <div class="password-box">
+      <input type="text" id="senhaGerada" readonly placeholder="Sua senha aparecerá aqui">
+      <button class="btn-icon" onclick="copiarSenha()" title="Copiar">
+        📋
+      </button>
+    </div>
+
+    <div class="options">
+      <div class="option-row">
+        <label>Tamanho da senha</label>
+        <div class="slider-container">
+          <input type="range" id="tamanho" min="8" max="64" value="16">
+          <span id="tamanhoValor">16</span>
+        </div>
+      </div>
+
+      <div class="checkbox-group">
+        <label class="checkbox-item">
+          <input type="checkbox" id="maiusculas" checked>
+          <span class="checkmark"></span>
+          Maiúsculas (A-Z)
+        </label>
+
+        <label class="checkbox-item">
+          <input type="checkbox" id="minusculas" checked>
+          <span class="checkmark"></span>
+          Minúsculas (a-z)
+        </label>
+
+        <label class="checkbox-item">
+          <input type="checkbox" id="numeros" checked>
+          <span class="checkmark"></span>
+          Números (0-9)
+        </label>
+
+        <label class="checkbox-item">
+          <input type="checkbox" id="simbolos" checked>
+          <span class="checkmark"></span>
+          Símbolos (!@#)
+        </label>
+      </div>
+    </div>
+
+    <button class="btn-gerar" onclick="gerarSenha()">Gerar Senha</button>
+
+    <div class="info-box">
+      <div class="forca">
+        <span class="forca-label">Força da senha:</span>
+        <span id="forcaTexto">—</span>
+      </div>
+      <div class="barra-forca">
+        <div id="barraPreenchimento"></div>
+      </div>
+      <p id="valorEntropia">Gere uma senha para ver a estimativa de segurança.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Senha copiada!</div>
+
+  <script>
+    const tamanhoSlider = document.getElementById('tamanho');
+    const tamanhoValor = document.getElementById('tamanhoValor');
+    const senhaGerada = document.getElementById('senhaGerada');
+    const valorEntropia = document.getElementById('valorEntropia');
+    const forcaTexto = document.getElementById('forcaTexto');
+    const barraPreenchimento = document.getElementById('barraPreenchimento');
+
+    // Atualiza o valor do tamanho em tempo real
+    tamanhoSlider.addEventListener('input', () => {
+      tamanhoValor.textContent = tamanhoSlider.value;
+    });
+
+    function gerarSenha() {
+      const tamanho = parseInt(tamanhoSlider.value);
+      const usarMaiusculas = document.getElementById('maiusculas').checked;
+      const usarMinusculas = document.getElementById('minusculas').checked;
+      const usarNumeros = document.getElementById('numeros').checked;
+      const usarSimbolos = document.getElementById('simbolos').checked;
+
+      let charset = '';
+      if (usarMaiusculas) charset += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      if (usarMinusculas) charset += 'abcdefghijklmnopqrstuvwxyz';
+      if (usarNumeros) charset += '0123456789';
+      if (usarSimbolos) charset += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+
+      if (charset === '') {
+        alert('Selecione pelo menos um tipo de caractere!');
+        return;
+      }
+
+      let senha = '';
+      const array = new Uint32Array(tamanho);
+      crypto.getRandomValues(array);
+
+      for (let i = 0; i < tamanho; i++) {
+        senha += charset[array[i] % charset.length];
+      }
+
+      senhaGerada.value = senha;
+      classificarSenha(senha, charset.length);
+    }
+
+    function classificarSenha(senha, tamanhoCharset) {
+      const tamanho = senha.length;
+      const entropia = tamanho * Math.log2(tamanhoCharset);
+
+      // Tempo em dias (100 milhões de tentativas por segundo)
+      const dias = Math.floor(2 ** entropia / (100e6 * 60 * 60 * 24));
+
+      // Texto da estimativa
+      let textoTempo;
+      if (dias < 1) {
+        textoTempo = "menos de 1 dia";
+      } else if (dias === 1) {
+        textoTempo = "1 dia";
+      } else if (dias < 365) {
+        textoTempo = dias.toLocaleString('pt-BR') + " dias";
+      } else if (dias < 365 * 100) {
+        const anos = Math.floor(dias / 365);
+        textoTempo = anos + (anos === 1 ? " ano" : " anos");
+      } else {
+        textoTempo = "milhares de anos";
+      }
+
+      valorEntropia.textContent = `Um computador pode levar até ${textoTempo} para descobrir essa senha.`;
+
+      // Classificação de força
+      let forca, cor, porcentagem;
+
+      if (entropia < 40) {
+        forca = "Fraca";
+        cor = "#ff6b6b";
+        porcentagem = 25;
+      } else if (entropia < 60) {
+        forca = "Média";
+        cor = "#feca57";
+        porcentagem = 50;
+      } else if (entropia < 80) {
+        forca = "Forte";
+        cor = "#1dd1a1";
+        porcentagem = 75;
+      } else {
+        forca = "Muito Forte";
+        cor = "#5f27cd";
+        porcentagem = 100;
+      }
+
+      forcaTexto.textContent = forca;
+      forcaTexto.style.color = cor;
+      barraPreenchimento.style.width = porcentagem + "%";
+      barraPreenchimento.style.background = cor;
+    }
+
+    function copiarSenha() {
+      if (!senhaGerada.value) return;
+
+      navigator.clipboard.writeText(senhaGerada.value).then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.add('mostrar');
+        setTimeout(() => toast.classList.remove('mostrar'), 2000);
+      });
+    }
+
+    // Gera uma senha automaticamente ao carregar
+    window.addEventListener('load', gerarSenha);
+  </script>
+</body>
+</html>
